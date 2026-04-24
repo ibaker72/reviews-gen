@@ -26,7 +26,6 @@ export async function generateReviewReply(
       {
         type: 'text',
         text: SYSTEM_PROMPT,
-        cache_control: { type: 'ephemeral' },
       },
     ],
     messages: [

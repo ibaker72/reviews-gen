@@ -13,7 +13,7 @@ const VERTICALS = [
     icon: '❄️',
     name: 'HVAC Companies',
     pain: 'Customers let strangers into their homes — trust is everything.',
-    solution: 'Send a personalized request immediately after a service call while the technician's great work is still fresh.',
+    solution: "Send a personalized request immediately after a service call while the technician's great work is still fresh.",
     stat: 'HVAC leads from Google reviews convert 3x higher than ads.',
   },
   {

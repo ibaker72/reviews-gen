@@ -2,7 +2,11 @@ import { Resend } from 'resend'
 import { Industry } from '@/types'
 import { getEmailSubject } from './utils'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) return null
+  return new Resend(apiKey)
+}
 
 export async function sendReviewEmail(
   to: string,
@@ -12,10 +16,19 @@ export async function sendReviewEmail(
   reviewLink: string
 ): Promise<{ success: boolean; id?: string; error?: string }> {
   const subject = getEmailSubject(industry, businessName)
+  const resend = getResendClient()
+
+  if (!resend) {
+    return { success: false, error: 'RESEND_API_KEY is not configured' }
+  }
+
+  if (!process.env.RESEND_FROM_EMAIL) {
+    return { success: false, error: 'RESEND_FROM_EMAIL is not configured' }
+  }
 
   try {
     const { data, error } = await resend.emails.send({
-      from: process.env.RESEND_FROM_EMAIL!,
+      from: process.env.RESEND_FROM_EMAIL,
       to,
       subject,
       html: buildEmailHtml(customerName, businessName, industry, reviewLink),

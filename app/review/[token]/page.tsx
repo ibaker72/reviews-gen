@@ -30,7 +30,16 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   const req = request as ReviewRequest & { organizations: Organization }
   const org = req.organizations
 
-  const platforms = [
+  type PlatformOption = {
+    id: 'google' | 'yelp' | 'facebook'
+    name: string
+    emoji: string
+    color: string
+    textColor: string
+    url: string
+  }
+
+  const platforms: PlatformOption[] = [
     org.google_place_id
       ? {
           id: 'google' as const,
@@ -61,7 +70,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
           url: `${org.facebook_url}/reviews`,
         }
       : null,
-  ].filter(Boolean) as NonNullable<typeof platforms[number]>[]
+  ].filter((platform): platform is PlatformOption => platform !== null)
 
   // Fallback: show Google search if no platform is configured
   if (platforms.length === 0) {
