@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { LayoutDashboard, Users, Send, Settings, Star, LogOut, CreditCard, MessageSquare } from 'lucide-react'
+import { LayoutDashboard, Users, Send, Settings, Star, LogOut, CreditCard, MessageSquare, Bot } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 
@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: '/dashboard/requests', label: 'Send Request', icon: Send },
   { href: '/dashboard/customers', label: 'Customers', icon: Users },
   { href: '/dashboard/ai-replies', label: 'AI Replies', icon: MessageSquare },
+  { href: '/dashboard/social-bots', label: 'Social Bots', icon: Bot },
 ]
 
 const BOTTOM_ITEMS = [
